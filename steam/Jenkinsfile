@@ -4,16 +4,12 @@ pipeline {
     stages {
         stage('Gracze online') {
             steps {
-                sh '''#!/bin/bash
-                set -eo pipefail
-                appid=570
-                url="https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=$appid"
-
-                dane=$(curl -sf --max-time 20 "$url")
-
-                echo "Gra (appid): $appid"
-                echo "Gracze online: $(echo "$dane" | jq -r '.response.player_count')"
-                '''
+                sh 'bash steam/gracze.sh'
+            }
+        }
+        stage('Nowosci od tworcow'){
+            steps {
+                sh 'bash steam/nowosci.sh'
             }
         }
     }
