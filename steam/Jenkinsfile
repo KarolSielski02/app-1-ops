@@ -1,0 +1,20 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Gracze online') {
+            steps {
+                sh '''#!/bin/bash
+                set -eo pipefail
+                appid=730
+                url="https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=$appid"
+
+                dane=$(curl -sf --max-time 20 "$url")
+
+                echo "Gra (appid): $appid"
+                echo "Gracze online: $(echo "$dane" | jq -r '.response.player_count')"
+                '''
+            }
+        }
+    }
+}
